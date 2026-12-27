@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RENA-Watch · Reading Québec procurement records</title>
+<style>
+:root{--ink:#142e34;--muted:#4b6064;--sea:#00695e;--rust:#a3431f;--tan:#f4ede2;--sky:#405e92;--pale:#e7f2ef;--rule:#cdd8d3;--back:#f5f6f2;--tint:#d9e8e5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.7rem}body{margin:0;color:var(--ink);background:var(--back);font:16px/1.49 system-ui,-apple-system,Arial,sans-serif;font-variant-numeric:tabular-nums}a{color:var(--sea);text-underline-offset:.2em}p{max-width:76ch;margin:.4rem 0 1.1rem}h1,h2,h3{font-weight:550;letter-spacing:-.03em;line-height:1.13;text-wrap:balance;margin:0 0 .76rem}h1,h2,.num{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(2.35rem,4.6vw,4.1rem);max-width:19ch}h2{font-size:clamp(1.75rem,3vw,2.38rem)}h3{font-size:1.15rem;letter-spacing:-.018em}small,.small,figcaption,.note,footer{font-size:.84rem;color:var(--muted);line-height:1.48}
+.wrap{max-width:1230px;padding-inline:clamp(1rem,4vw,3rem);margin:auto}header{background:#0d3539;color:white}header .wrap{padding-top:1.2rem;padding-bottom:2.6rem}.head,.row{display:flex;align-items:center;justify-content:space-between;gap:.55rem 1rem;flex-wrap:wrap}.head{padding-bottom:.9rem;border-bottom:1px solid #fff4}.brand{display:flex;gap:.7rem;align-items:center;letter-spacing:.03em;font-weight:700}.mark{width:24px;height:24px;background:linear-gradient(to right,#a0dfc8 0 23%,transparent 23% 38%,#e0b586 38% 61%,transparent 61% 76%,#a0dfc8 76%);clip-path:polygon(0 10%,23% 10%,23% 45%,38% 45%,38% 29%,61% 29%,61% 62%,76% 62%,76% 0,100% 0,100% 100%,0 100%)}
+.eyebrow,.chap{font-size:.74rem;line-height:1.45;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--sea)}.eyebrow{color:#b4dcd2}.chap{margin:0 0 .47rem}.hero{display:grid;grid-template-columns:1.14fr 1fr;gap:4%;align-items:end;margin-top:1.9rem}.hero p{color:#dbeae7;font-size:1.05rem;max-width:55ch;margin:0 0 .5rem}.hero h1{margin:0}.hero strong{color:#fff}.hero .eyebrow{margin-bottom:.55rem}
+nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--rule)}nav .wrap{display:flex;gap:clamp(.65rem,2.1vw,1.7rem);overflow:auto;align-items:center;white-space:nowrap}nav a{text-decoration:none;padding:.9rem 0 .68rem;color:var(--muted);font-size:.88rem;font-weight:600;border-bottom:3px solid transparent}nav a:hover,nav a.active{color:var(--sea);border-color:var(--sea)}
+main{padding-bottom:3.3rem}section{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #90aba7}#answer{margin-top:.7rem;padding-top:1rem;border:none}
+.cards{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);grid-template-columns:repeat(4,1fr);margin-bottom:1rem}.card{padding:1.19rem 1.12rem;background:white;min-width:0}.card b{font-size:.9rem}.num{font-size:clamp(1.8rem,3.55vw,2.67rem);letter-spacing:-.026em;line-height:1.2;color:var(--sea);margin:.15rem 0 .26rem}.card small{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:1.16rem}.panel{padding:clamp(1rem,1.9vw,1.5rem);border:1px solid var(--rule);background:white;min-width:0;margin:0}.duo+.panel,.panel+.duo,.panel+.panel,.duo+.duo{margin-top:1rem}.duo>.panel{margin-top:0}.item{margin-top:1rem}
+.note{padding:.86rem 1rem;background:var(--pale);color:#144e49;border-left:3px solid var(--sea);font-size:.93rem;margin:.9rem 0}.note.caution{background:#fbf0e2;border-color:var(--rust);color:#653715}.note:last-child{margin-bottom:0}.controls{display:flex;gap:.44rem 1rem;align-items:center;flex-wrap:wrap;margin:.65rem 0 1rem}label{color:var(--muted);display:flex;flex-flow:column;gap:.22rem;font-size:.81rem;font-weight:570}select,button{font:inherit;font-weight:550;font-size:.9rem;max-width:100%;padding:.46rem .72rem;border:1px solid #8da7a4;background:white;border-radius:.28rem;color:var(--ink);cursor:pointer}select:hover,button:hover{border-color:var(--sea);color:var(--sea)}:focus-visible{outline:3px solid #e29a39;outline-offset:3px}summary{cursor:pointer;color:var(--sea);font-weight:620;font-size:.87rem}details{margin-top:1rem}details[open] summary{margin-bottom:.45rem}.tab{overflow:auto;max-height:34rem}table{border-collapse:collapse;font-size:.83rem;width:100%;line-height:1.4}th,td{text-align:right;border-bottom:1px solid #dee6e4;padding:.51rem .5rem;vertical-align:top;white-space:nowrap}th{position:sticky;top:0;background:#edf3f0;color:#31514f;font-weight:600;z-index:1}td:first-child,th:first-child{text-align:left;white-space:normal;min-width:78px}tr:hover{background:#f2f7f5}.wrapall td,.wrapall th{text-align:left;white-space:normal}.wrapall td:nth-child(2){font-weight:590}.wrapall td:first-child{min-width:6.5rem}
+.bar{display:grid;grid-template-columns:minmax(88px,33%) 1fr auto;align-items:center;gap:.65rem;font-size:.82rem;margin:.53rem 0}.bar span:last-child{text-align:right;min-width:4rem;font-variant-numeric:tabular-nums}.track{background:#e7efec;height:.75rem;min-width:0}.fill{height:100%;min-width:0;background:var(--sea)}.indigo{background:var(--sky)}.rust{background:var(--rust)}.legend{font-size:.82rem;color:var(--muted);display:flex;gap:.4rem 1rem;flex-wrap:wrap;margin:.35rem 0 .6rem}.legend span{display:inline-flex;align-items:center;gap:.35rem}.dot{display:inline-block;width:11px;height:11px;border-radius:2px}.teal{background:var(--sea)}.outline{border:2px solid #a3431f;background:white}.chart{width:100%;display:block;overflow:visible}.chart text{font:12.5px system-ui;fill:var(--muted)}.chart .tick{stroke:#dbe3df;stroke-width:1}.chart .point{cursor:default}.chart .point:hover circle,.chart .point:focus circle{stroke:#d58918;stroke-width:3}.chart .axis{stroke:#67827f}.chartbox{overflow-x:auto;padding:.22rem 0}.chartbox svg{min-width:372px}.value{font-weight:660;font-size:1.13rem;letter-spacing:-.02em;color:var(--sea)}.lead{font-size:1.07rem;max-width:84ch;color:#29474a}.em{font-weight:650;color:var(--rust)}
+.hSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1.1rem 0}.hSteps div{padding:.9rem;background:#edf4f2;border-top:3px solid var(--sea)}.hSteps strong{display:block;font:1.8rem/1.15 Georgia;color:var(--sea)}.hSteps span{display:block;margin:.4rem 0;font-weight:600;font-size:.9rem}
+footer{padding:1.5rem 0 2.8rem;border-top:1px solid var(--rule)}.soft{color:var(--muted)}.text{text-align:left;white-space:normal}noscript{display:block;margin:2rem;color:#853803}
+@media(max-width:850px){.hero,.duo{grid-template-columns:1fr;gap:1rem}.cards,.hSteps{grid-template-columns:1fr 1fr}.hero h1{max-width:22ch}.panel{padding:.95rem}.head{font-size:.94rem}.hero p{max-width:68ch}.bar{grid-template-columns:minmax(92px,38%) 1fr auto}.bar span:last-child{min-width:3.65rem}section{margin-top:2rem}nav .wrap{gap:1.3rem}.head .eyebrow{font-size:.65rem}header .wrap{padding-bottom:1.6rem}.hero{margin-top:1.35rem}}
+@media(max-width:505px){.card{padding:.9rem .76rem}.card small{font-size:.77rem}.num{font-size:1.87rem}.bar{font-size:.79rem;gap:.45rem}.wrap{padding-inline:.85rem}.panel{padding:.9rem}.chartbox svg{min-width:340px}.hSteps{gap:.38rem}.hSteps div{padding:.66rem}.hSteps small{font-size:.78rem}label{max-width:100%}.wrapall th,.wrapall td{padding:.4rem .23rem;font-size:.75rem}.wrapall td:first-child{min-width:5rem}h1{font-size:2.2rem}th,td{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{font-size:10pt;background:white}header{background:white;color:var(--ink)}.hero p,.hero strong,.eyebrow{color:var(--ink)}.wrap{padding:0}header .wrap{padding:0 0 1rem}.panel{padding:10pt}.cards,.duo{break-inside:avoid}nav,button,details,.controls{display:none!important}.chartbox svg{min-width:auto}h2,h3{break-after:avoid}.panel,figure,tr{break-inside:avoid}.tab{max-height:none;overflow:visible}section{margin:1rem 0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><header><div class="wrap">
+<div class="head"><div class="brand"><div class="mark"></div>RENA-Watch</div><div class="eyebrow">Québec &nbsp; / &nbsp; Research edition &nbsp; · &nbsp; 27 Dec 2026</div></div>
+<div class="hero"><div><p class="eyebrow">27 Dec 2021 — 26 Dec 2026</p><h1>What happens after a supplier is barred?</h1></div>
+<p>Five award records overlap a reconstructed restriction. <strong>None establishes a prohibited new contract.</strong> Published investigations do document continued work and subcontracting. Both can escape a search for new prime awards.</p></div>
+</div></header>
+<nav aria-label="Report"><div class="wrap"><a href="#answer">Overview</a><a href="#register">History</a><a href="#ledger">Awards</a><a href="#event">Event study</a><a href="#coverage">Coverage</a><a href="#validation">Evidence</a><a href="#limits">Limits</a></div></nav>
+<noscript>Enable local JavaScript for the charts, or read the accompanying technical report and CSV files. No network connection is required.</noscript>
+<main class="wrap">
+<section id="answer" aria-label="Results">
+<div class="cards" id="cards"></div>
+<div class="note"><strong>How to read this.</strong> A signal asks which record to inspect. A finding requires the right legal entity, date, transaction and rule, including any decision that changed the outcome. All dollar amounts are CAD.</div>
+<div class="duo">
+<div class="panel"><div class="chap">From records to questions</div><h3>One award screen, three types of uncertainty</h3><div id="funnel"></div>
+<p class="small">The three open questions concern the time of formation, the identity after a merger and the status between snapshots. Zero newly proven violations does not establish a zero violation rate.</p></div>
+<div class="panel"><div class="chap">Separate event clocks</div><h3>Which dates overlap a restriction?</h3>
+<div id="timeline"></div><p class="small">One winning participation also appears as an award. Eleven amendments involve four earlier contracts. A deadline says nothing certain about deposit time.</p></div>
+</div>
+<div class="panel item"><h3>Why apparent matches change under review</h3>
+<div class="tab"><table class="wrapall"><thead><tr><th>Observation</th><th>What changed</th><th>Disposition</th></tr></thead><tbody>
+<tr><td>Reported late</td><td>7 earlier awards have a release-date proxy inside a screened period.</td><td>Exclude as new awards. One also has a later legacy entry field.</td></tr>
+<tr><td>Schedule only</td><td>12 further lines fall after a first complete absence but within an earlier schedule.</td><td>Hold apart. Actual removal dates remain open.</td></tr>
+<tr><td>Price anomaly</td><td>An exceptionally large reported price warrants source verification.</td><td>Retain in the baseline and omit from the stress test.</td></tr>
+<tr><td>Permission</td><td>A minister allowed limited continuation of an existing service.</td><td>Affirmative control outside the five awards. The notice appeared 295 days after permission.</td></tr>
+<tr><td>Open</td><td>One award on entry day, one absorbed identifier, three dates in a gap.</td><td>All five require further records. Three depend on a single snapshot.</td></tr>
+<tr><td>Established</td><td>Regulators document continued performance and post-entry subcontracting.</td><td>Historical controls. Their contract shares and any loss remain unknown.</td></tr>
+</tbody></table></div><p class="small">Rows use different evidence sets and cannot be summed. Details and public sources appear in the research paper.</p></div>
+</section>
+<section id="register"><div class="chap">01 &nbsp; / &nbsp; Historical eligibility</div><h2>Today’s register misses much of the past</h2>
+<p class="lead">Only 115 rows of the current list project back to March 2022. The regulator reported 2,214 then. Combining archived files brings the estimate to 2,211, while short stays and reinstatements still leave gaps.</p>
+<div class="duo">
+<figure class="panel"><h3>Register stock at March 31</h3>
+<div class="controls"><label>Compare the official count with<select id="stockWhich"><option value="live">Current file only</option><option value="reconstructed">Reconstructed screen</option><option value="observed">Positive span</option><option value="broad">Broader schedule</option></select></label></div>
+<div id="stock"></div><figcaption id="stockText"></figcaption><div id="stockTable"></div></figure>
+<div class="panel"><h3>Where the dates come from</h3><div id="snapbars"></div>
+<p class="small">Withhold one date at a time and the five award signals range from three to six. Only two persist through all 26 omissions. A truncated snapshot supports positive sightings only. Reconstructed ends are screening limits. A disappearance can reflect a stay, a correction, a reinstatement or a data issue.</p>
+<div id="snapTable"></div><div class="note caution">Close stock totals cannot establish that the same companies were counted. The annual totals serve as benchmarks. They never assign a status to a firm.</div></div></div>
+</section>
+<section id="ledger"><div class="chap">02 &nbsp; / &nbsp; Contract records</div><h2>What counts as an award?</h2>
+<p class="lead">A reporting key can represent a lot, a ceiling, a joint purchase or a unit rate. The same procurement can also surface under multiple notices. Change the counting rule to see the effect.</p>
+<div class="duo">
+<figure class="panel"><h3>Reported value by award year</h3>
+<div class="controls"><label>Accounting view<select id="money"><option value="both">Reported and stressed</option><option value="cad">Reported field</option><option value="stress">Broad stress test</option></select></label></div>
+<div id="yearChart"></div><figcaption>2021 covers five days. The last structured extract ends December 20, 2026. A later notice may revise an earlier year.</figcaption><div id="yearTable"></div></figure>
+<div class="panel"><h3>Test a different denominator</h3><div class="controls"><label>Keep these rows<select id="lens"></select></label></div>
+<div id="lensBody" aria-live="polite"></div><p class="small">Removing every repeated price can discard distinct lots. The stressed value is a sensitivity test. Neither figure estimates public spending, loss or a confidence bound.</p></div></div>
+<div class="panel item"><h3>A field is only as useful as its definition</h3>
+<div class="hSteps" id="fieldCards"></div>
+<p class="small">The award field is the primary clock. A linked contract-date field can repeat the adjudication date. Obtaining the signed instrument or dated acceptance is still essential.</p>
+</div>
+</section>
+<section id="event"><div class="chap">03 &nbsp; / &nbsp; Matched comparison</div><h2>Award activity fell before entry</h2>
+<p class="lead">The same suppliers were already losing ground relative to peers. Use the difference below to describe the records. The data cannot isolate the effect of exclusion.</p>
+<div class="panel">
+<div class="controls"><label>History build<select id="cohort"><option value="primary">Frozen comparison</option><option value="expanded">Three episodes added</option></select></label>
+<label>Days after first entry<select id="horizon"><option>30</option><option>60</option><option>90</option><option>180</option><option selected>365</option><option>730</option></select></label>
+<label>Outcome<select id="metric"><option value="any">Any award</option><option value="contracts">Award lines</option><option value="buyers">Distinct buyers</option></select></label></div>
+<div class="duo"><div><div id="comparison" aria-live="polite"></div><div id="eventRates"></div></div>
+<div><div id="contrast"></div><p class="small">95% percentile interval from 20,000 pair resamples. Intervals describe paired variation conditional on selection and matching. Missing records, uncertain dates and unobserved businesses are outside this calculation.</p></div></div>
+<div id="horizons"></div></div>
+<div class="duo item">
+<figure class="panel"><h3>Before and after the first recovered entry</h3>
+<div class="controls"><label>Fixed sample across 90-day bins<select id="window"><option value="365">One-year follow-up</option><option value="730">Two-year follow-up</option></select></label></div>
+<div id="path"></div><figcaption>Mean award lines per supplier. The vertical line separates bins before and after entry. Day zero is omitted. Bins cover 720 prior days and 360 or 720 subsequent days.</figcaption><div id="pathTable"></div></figure>
+<div class="panel"><h3>Would different matching change the picture?</h3>
+<div class="controls"><label>Design for the first 365 days<select id="design"><option value="matched">Main match</option><option value="narrow">Tighter geography and industry</option><option value="broad">Broader match</option><option value="trajectory">Pre-entry trajectory</option><option value="dated">Earlier capture and explicit ID</option><option value="explicit">Explicit-ID baseline</option><option value="risk_set">Allow later entries as peers</option><option value="size_today">Current size sensitivity</option></select></label></div>
+<div id="designBody"></div><p class="small">A further 60 calendar days are required for late reporting. This statistical buffer is unrelated to the legal clock for continuing an existing contract.</p></div>
+</div></section>
+<section id="coverage"><div class="chap">04 &nbsp; / &nbsp; Portfolio coverage</div><h2>Where is identity visible?</h2>
+<p class="lead">Coverage varies with the type of buyer and the year. Each bar uses the award lines in that group as its own denominator. No geographic risk ranking is implied.</p>
+<div class="panel"><div class="controls"><label>Group records by<select id="group"><option value="access">Buyer postal prefix</option><option value="sector">Procurement class</option><option value="year">Award year</option><option value="actors">Buyer class</option><option value="tags">Priority topics in titles</option></select></label>
+<label>Measure<select id="share"><option value="explicit">Reported NEQ</option><option value="supported">Reported or supported identity</option><option value="priced">Amount present</option><option value="portion">Share of award lines</option><option value="sum">Share of reported CAD</option></select></label></div>
+<div class="duo"><div id="geo"></div><div><div id="geoNote" class="note"></div><div id="geoTable"></div></div></div></div>
+<div class="duo item">
+<div class="panel"><h3>Identity resolution</h3><div id="identity"></div><p class="small">NEQ means Québec enterprise number. The supplier code in the renewed SEAO system is used only with corroboration. A name match alone never becomes a confirmed legal identity.</p></div>
+<div class="panel"><h3>Connections are different from awards</h3><div id="network"></div>
+<p class="small">Official decisions describe relationships on different dates. The full registry graph includes unrelated companies and legitimate reorganizations. An edge neither transfers a restriction nor identifies the ultimate payee.</p></div>
+</div></section>
+<section id="validation"><div class="chap">05 &nbsp; / &nbsp; Validation</div><h2>What did the models get right?</h2>
+<p class="lead">A held-out identifier is a useful check on matching. It is an imperfect proxy for the contracting party. The retrieval tests measure whether a known source surfaced in search.</p>
+<div class="duo">
+<div class="panel"><h3>Identity test with known NEQs masked</h3>
+<div id="validationBody"></div><p class="small">18,998 shortlisted comparisons, 103 matching recorded identifiers. Five grouped folds. The high threshold trades recall for precision. Zero probabilistic matches were promoted.</p></div>
+<div class="panel"><h3>Retrieval of known source families</h3>
+<div class="controls"><label>Search depth<select id="k"><option value="k5">First 5</option><option value="k10">First 10</option><option selected value="k30">First 30</option></select></label></div><div id="retrieve"></div>
+<p class="small">26 deliberately selected topic–family targets. Domain cues were refined after inspection. Retrieval success on this set cannot predict success on unseen cases. Reprints can still describe the same event.</p></div>
+</div>
+<div class="panel item"><h3>How much evidence survives a closer look?</h3>
+<div class="hSteps" id="proof"></div>
+<p class="small">Verifying the source span establishes transcription fidelity. Whether the text supports an inference is a separate judgment. The search did not identify a new, independently substantiated case of intentional fraud.</p></div>
+</section>
+<section id="limits"><div class="chap">06 &nbsp; / &nbsp; Interpretation</div><h2>Three limits on what can be concluded</h2>
+<div class="panel"><h3>Coverage</h3><p>Québec’s SEAO releases cover reported procurement. Some buyers, small transactions, subcontractors and bidder identities are missing. Material changes can appear only in minutes, supplements or court files. The last six days lack a corresponding bulk package.</p>
+<h3>Eligibility</h3><p>RENA is the register of ineligible enterprises. A separate authorization register has its own rules. A provisional listing can permit continued work on an existing contract. A final listing generally triggers a 60-day transition for existing contracts, subject to the applicable law and exceptions. Neither fact grants a general window for new business.</p>
+<h3>Money and accountability</h3><p>These are nominal reported fields. A ceiling, an amendment, an invoice, an approval and a transfer of funds can all relate to one underlying obligation. No attributable loss estimate is supportable. Obtain the actual instrument, scope of any permission, service dates and payment trail before drawing conclusions.</p>
+<div class="row"><small>Offline research copy · Aggregate tables · No analytics or external requests</small><button onclick="window.print()">Print current view</button></div>
+</div>
+</section>
+</main><footer><div class="wrap">Derived from Gouvernement du Québec / SEAO, AMP, historical register snapshots and public procurement decisions. The codebook, attributions, primary links, study protocol and sensitivity tests accompany this file. Unofficial research. No endorsement implied.</div></footer>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent),s=data.totals[0],get=id=>document.getElementById(id),put=(id,val)=>get(id).innerHTML=val,
+pick=id=>get(id).value,fmt=(x,d=0)=>x==null?'—':Number(x).toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}),pct=(x,d=1)=>fmt(100*x,d)+'%',billions=x=>'$'+fmt(x/1e9,2)+'B',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),one=(id,fn)=>get(id).addEventListener('change',fn),
+sum=(r,k)=>r.reduce((a,v)=>a+v[k],0),rule='<div style="border-top:1px solid var(--rule);margin:1rem 0"></div>';
+function tbl(cols,rows){return '<div class="tab"><table><thead><tr>'+cols.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function details(label,body){return '<details><summary>'+esc(label)+'</summary>'+body+'</details>'}
+function bars(records,max,formatter=fmt){
+ return records.map(([k,n,c])=>'<div class="bar"><span>'+esc(k)+'</span><div class="track" aria-hidden="true"><div class="fill '+(c||'')+'" style="width:'+Math.min(100,n*100/(max||1))+'%"></div></div><span>'+esc(formatter(n))+'</span></div>').join('')
+}
+function steps(rows){return rows.map(([n,k,txt])=>'<div><strong>'+esc(n)+'</strong><span>'+esc(k)+'</span><small>'+esc(txt)+'</small></div>').join('')}
+function cards(rows){return rows.map(([k,n,txt])=>'<div class="card"><b>'+esc(k)+'</b><div class="num">'+esc(n)+'</div><small>'+esc(txt)+'</small></div>').join('')}
+function linePlot(points,labels,keys,names,format,axis,divide){
+ let w=480,h=241,x0=48,x1=w-20,y0=15,y1=h-36,span=y1-y0,
+ mx=Math.max(1,...points.flatMap(r=>keys.map(k=>Number(r[k])))),step=mx>1e8?Math.ceil(mx/4e9)*4e9:mx>100?Math.ceil(mx/500)*500:mx>10?Math.ceil(mx/10)*10:Math.ceil(mx*2)/2,
+ x=i=>x0+(x1-x0)*i/(points.length-1),y=val=>y1-span*(val/step),shade=['#00695e','#a3431f','#405e92'];
+ let out='<div class="legend">'+names.map((n,i)=>'<span><i class="dot" style="background:'+shade[i]+'"></i>'+esc(n)+'</span>').join('')+'</div><div class="chartbox"><svg class="chart" role="img" aria-label="'+esc(names.join(' and '))+'" viewBox="0 0 '+w+' '+h+'">';
+ for(let k=0;k<=4;k++){let yy=y(k*step/4);out+='<line class="tick" x1="'+x0+'" x2="'+x1+'" y1="'+yy+'" y2="'+yy+'"/><text x="'+(x0-6)+'" y="'+(yy+4)+'" text-anchor="end">'+esc(axis(k*step/4))+'</text>'}
+ if(divide){let xx=x(divide-.5);out+='<line x1="'+xx+'" x2="'+xx+'" y1="'+y0+'" y2="'+y1+'" stroke="#456168" stroke-dasharray="4 4"/><text x="'+(xx+4)+'" y="'+(y0+10)+'">Entry</text>'}
+ points.forEach((v,i)=>{if(labels[i])out+='<text x="'+x(i)+'" y="'+(y1+21)+'" text-anchor="middle">'+esc(labels[i])+'</text>'});
+ keys.forEach((key,j)=>{let color=shade[j],trace=points.map((r,i)=>(i?'L':'M')+x(i)+','+y(r[key])).join(' ');
+ out+='<path d="'+trace+'" stroke="'+color+'" stroke-width="2.5" fill="none" '+(j?'stroke-dasharray="6 3"':'')+'/>';
+ points.forEach((r,i)=>{let note=(r.dt||r.yr||r.lo+' to '+r.hi)+' · '+names[j]+' · '+format(r[key]);
+ out+='<g class="point"><title>'+esc(note)+'</title><circle cx="'+x(i)+'" cy="'+y(r[key])+'" r="'+(j?3.3:4.2)+'" fill="'+(j?'white':color)+'" stroke="'+color+'" stroke-width="2"/></g>'})});
+ return out+'</svg></div>'
+}
+let hist=data.history.find(r=>r.layer==='in window');
+put('cards',cards([['Award lines',fmt(s.n),fmt(s.notices)+' different SEAO notices'],['Identified in RENA',fmt(hist.identified),fmt(hist.periods_)+' periods touching the window'],['Direct signals',fmt(s.direct),'Three supplier identifiers · $'+fmt(s.direct_cad,2)],['New violations proven','0','Three priority checks remain open']]));
+put('funnel',tbl(['Screen','Lines','Share of all'],[['In window',fmt(s.n),'100%'],['Reported NEQ',fmt(s.coverage_neq),pct(s.coverage_neq/s.n)],['Reported NEQ ever listed¹',fmt(s.exact_awards),pct(s.exact_awards/s.n,3)],['Dates overlap',fmt(s.direct),pct(s.direct/s.n,4)]])+'<p class="small">¹ In the assembled window. A further '+fmt(s.any_awards-s.exact_awards)+' lines have a corroborated, derived identifier. None adds a date match.</p>');
+put('timeline',tbl(['Year','Awards','Deadlines','Changes'],data.events.map(r=>[r.yr,r.screened,r.deadlines,r.amendments]).concat([['All',s.direct,s.deadline_hits,s.change_hits]])));
+function historyChart(){
+ let k=pick('stockWhich'),rows=data.stock,l=get('stockWhich').selectedOptions[0].textContent;
+ put('stock',linePlot(rows,rows.map(r=>r.dt.slice(0,4)),['official',k],['AMP March count',l],fmt,fmt));
+ put('stockText',{live:'Projecting the latest register backwards systematically loses earlier entrants who left.',reconstructed:'The archive-based screen differs by at most five rows at these five in-window fiscal dates.',observed:'This alternative counts from the reported listing date through the earlier of the last positive sighting and the screening end.',broad:'Ignoring earlier disappearances can overstate the historical stock.'}[k]+' March 2021 is context.');
+ put('stockTable',details('View counts by date',tbl(['March 31','AMP',l,'Difference'],rows.map(r=>[r.dt.slice(0,4),fmt(r.official),fmt(r[k]),fmt(r[k]-r.official)]))))
+}
+one('stockWhich',historyChart);historyChart();
+put('snapbars',tbl(['Coverage','Count'],[['Snapshot dates',s.full_dates+s.partial_dates],['Complete / truncated',s.full_dates+' / '+s.partial_dates],['Positive observations',fmt(s.snapshot_rows)],['Additional documentary episodes','5'],['Ever provisional periods',s.provisional],['Early absences for review',s.early],['Periods without NEQ¹',hist.missing_]])+'<p class="small">¹ Includes earlier starts whose episodes reach the window. Unknown identities are excluded from the company count.</p>');
+put('snapTable',details('All register captures',tbl(['Observed date','Coverage','Rows'],data.snapshots.map(r=>[r.dt,r.partial?'Partial':'Full',fmt(r.n)]))));
+function byYear(){
+ let keys=pick('money')==='both'?['cad','stress']:[pick('money')],list=data.year;
+ put('yearChart',linePlot(list,list.map(r=>r.yr),keys,keys.map(k=>k==='cad'?'Reported CAD':'Broad stress'),billions,x=>fmt(x/1e9,0)+'B'));
+ put('yearTable',details('View values by year',tbl(['Year','Lines','Reported','Stressed'],list.map(r=>[r.yr,fmt(r.n),billions(r.cad),billions(r.stress)]))));
+}
+one('money',byYear);byYear();
+const lensLabels=['All reporting keys','Exclude earlier mirrored rows','Collapse same-title group repeats','Collapse repeated references and values','Combined monetary stress','Latest processes only','Only explicit NEQs','Without contract date','Broad stress plus roster check','With contract date','Omit repeated rosters'];
+put('lens',data.lenses.map((r,i)=>'<option value="'+esc(r.label)+'">'+esc(lensLabels[i])+'</option>').join(''));
+function testLens(){
+ let r=data.lenses.find(t=>t.label===pick('lens'));
+ put('lensBody','<div class="num">'+billions(r.cad)+'</div><p class="small">Sum of '+fmt(r.priced)+' non-missing values. Difference from the original field sum of '+billions(s.nominal)+' is '+(r.cad<s.nominal?'−':'')+billions(Math.abs(s.nominal-r.cad))+'.</p>'+tbl(['Subset','Kept','All'],[['Award lines',fmt(r.n),fmt(s.n)],['Direct signals',r.direct_lines,s.direct],['Earlier contracts with changes',r.change_lines,s.change_contracts]])+rule)
+}
+one('lens',testLens);testLens();
+put('fieldCards',steps([[fmt(s.dated),'Linked contract date','An extra reported date, with different meanings by schema.'],[fmt(s.date_only),'Award date only','Includes four of the five direct signals.'],[fmt(s.differing_date),'Dates disagree','Treat event selection as a sensitivity test.'],[fmt(s.rosters),'Repeated rosters','An entire set of suppliers and prices recurs under other references.']]));
+
+function compare(){
+ const build=pick('cohort'),n=+pick('horizon'),k=pick('metric'),h=+pick('window'),design=pick('design'),est=data[build+'_estimates'].filter(r=>r.measure===k),row=est.find(r=>r.horizon===n),cohort=data[build+'_all'].find(r=>r.horizon===n),prop=k==='any',
+ scaler=x=>prop?pct(x):fmt(x,2),gap=x=>prop?fmt(100*x,1)+' pp':fmt(x,2),
+ back=data[build+'_path'].filter(t=>t.horizon===h),sen=data[build+'_sensitivity'].find(r=>r.days===365&&r.style===design&&r.sample==='all'&&r.buffer===60),pre=data[build+'_pretrend'].find(r=>r.horizon===365&&r.style===design&&r.measure==='contracts');
+ put('comparison','<div class="value">'+fmt(row.n)+' pairs &nbsp; · &nbsp; Days 1–'+n+'</div><p class="small">'+fmt(cohort.suppliers)+' first entries reached this horizon. '+fmt(cohort.no_history)+' had no linked award in the prior 730 days. Other filters include status history and matching support.</p>');
+ put('eventRates',bars([['Listed cohort',row.anchor],['Matched peers',row.control,'indigo']],prop?1:Math.max(row.anchor,row.control),scaler)+(prop?'<p class="small">'+Math.round(row.n*row.anchor)+' of '+row.n+' listed suppliers and '+Math.round(row.n*row.control)+' of '+row.n+' peers have an award on this clock.</p>':'<p class="small">Mean per matched supplier. Scales vary by outcome.</p>'));
+ put('contrast','<div class="chap">Listed minus peers</div><div class="num">'+gap(row.delta)+'</div><div class="note">'+gap(row.ci_low)+' to '+gap(row.ci_high)+' · 95% interval</div>');
+ put('horizons',details('Compare all horizons for this outcome',tbl(['Days','Pairs','Listed','Peers','Gap','Low','High'],est.map(r=>[r.horizon,r.n,scaler(r.anchor),scaler(r.control),gap(r.delta),gap(r.ci_low),gap(r.ci_high)]))+'<p class="small">A post-entry event may fall after a stay or removal. Each horizon has its own eligible risk set. pp means percentage points.</p>'));
+ put('path',linePlot(back,back.map((r,j)=>j%2?'':r.lo),['anchor_contracts','control_contracts'],['Listed cohort · '+back[0].n+' pairs','Matched peers'],v=>fmt(v,2),v=>fmt(v,1),8));
+ put('pathTable',details('View the bin means',tbl(['Days','Listed','Peers','Gap'],back.map(r=>[r.lo+' to '+r.hi,fmt(r.anchor_contracts,2),fmt(r.control_contracts,2),fmt(r.delta_contracts,2)]))));
+ put('designBody',sen&&pre?'<div class="value">'+sen.n+' matched pairs</div>'+tbl(['Mean line difference','Listed − peers'],[['Prior days 730 to 366',fmt(pre.earlier_gap,2)],['Prior days 365 to 1',fmt(pre.recent_gap,2)],['Days 1 to 365 after',fmt(sen.delta_contracts,2)]])+ '<div class="note caution">The gap changed by '+fmt(pre.change,2)+' lines per pair before entry. Subsequent awards appear for '+pct(sen.anchor_any)+' of this cohort and '+pct(sen.control_any)+' of peers.</div>':'Insufficient comparisons at this horizon.');
+}
+for(const id of ['cohort','metric','horizon','window','design'])one(id,compare);compare();
+function coverage(){
+ const group=pick('group'),k=pick('share'),g=data[group],
+ info={access:'The first postal character is from the buyer address. It may identify an administrative office far from the work. “Other or missing” includes unclassified addresses.',year:'The window begins on December 27, 2021. Versions changed in 2024. The last 2026 weekly package ends on December 20.',sector:'The administrative class distinguishes goods, services and works. Unclassified release rows remain in the denominator.',tags:'Keywords are matched to bilingual normalized titles. A line can have multiple tags or none. Topic shares must remain separate.',actors:'Buyer labels are normalized and classified for comparison. Similar names can mask changes in institutions and system codes.'},
+ rows=g.map(r=>({name:r.postal||r.sector||r.label||r.peer_class||r.yr,n:r.n??r.award_lines,explicit:r.explicit??r.explicit_ids,supported:r.supported??r.supported_ids,priced:r.priced,cad:r.cad??r.known_prices}));
+ const scale=r=>k==='sum'?r.cad/s.nominal:k==='portion'?r.n/s.n:r[k]/r.n;
+ put('geo',bars(rows.map(r=>[r.name,scale(r)]),1,x=>pct(x,1)));
+ put('geoNote',info[group]+' '+(k==='sum'?'The denominator is the sum of available nominal CAD fields.':k==='portion'?'The denominator is all award lines.':'The denominator is all award lines in each group.'));
+ put('geoTable',tbl(['Group','Lines','Share'],rows.map(r=>[r.name,fmt(r.n),pct(scale(r),2)])));
+}
+one('group',coverage);one('share',coverage);coverage();
+const mapping={'reported NEQ':'Reported NEQ','supported renewed FO':'Supported supplier code','unresolved':'Unresolved','single dated name lead':'Dated name, review','ambiguous dated name':'Multiple dated names','legacy concordance':'Legacy crosswalk'};
+put('identity',tbl(['Identifier evidence','Lines','Share'],data.method.map(r=>[mapping[r.label],fmt(r.n),pct(r.n/s.n,2)]))+'<div class="note">'+pct(s.coverage_neq/s.n)+' explicit → '+pct(s.supported_neq/s.n)+' including documented code rules.</div>');
+put('network',tbl(['Relationship screen','Count'],[['Usable register edges, full graph',fmt(s.usable_edges)],['Paired firms with official evidence',s.case_graph],['Of which reported continuity',data.graph.find(r=>r.label==='Continuity').n],['Separate alias pairs reviewed',s.alias],['Raw award lines at linked firms',s.related],['After withdrawn lots and repeat',67],['After possible unit prices set aside',62]])+'<p class="small">The list of related firms is selected from known cases. Counts on this branch cannot measure undisclosed ownership.</p>');
+const modelnames={lexical:'Name baseline',dated_lexical:'Dated name',heldout:'Scored ≥ 0.90',purged:'Purged stress'};
+put('validationBody',tbl(['Method','TP','FP','Precision','Recall'],data.validation.map(r=>[modelnames[r.design],r.tp,r.fp,pct(r.tp/(r.tp+r.fp)),pct(r.tp/r.positives)]))+'<div class="note">TP and FP denote agreement and disagreement with reported identifiers. Missed candidates outside retrieval do not enter this table.</div>');
+function retrieval(){
+ let k=pick('k'),lab={bm25:'BM25',rrf:'Rank fusion',dense:'Embeddings',assisted:'Tuned cues'};
+ put('retrieve',bars(data.retrieval.map(r=>[lab[r.label],r[k],r.label==='assisted'?'rust':'']),26,x=>x+' / 26'))
+}
+one('k',retrieval);retrieval();
+put('proof',steps([['807','Selected sources','Including mirrors and related versions.'],['611','Document families','A family can include several files.'],[fmt(s.claim_count),'Annotated claims','All checked against preserved text.'],['35','Declaration records','Selected official accounts. Signed forms are usually missing.']]));
+let links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function active(){let i=secs.reduce((i,sec,j)=>sec.getBoundingClientRect().top<=112?j:i,0);links.forEach((a,j)=>{a.classList.toggle('active',i===j);if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+window.addEventListener('scroll',active,{passive:true});active();
+</script></body></html>

@@ -1,0 +1,103 @@
+{
+  "retrospective": {
+    "snapshots": 14,
+    "absent_from_training": 24,
+    "tp": 29352,
+    "fp": 48,
+    "fn": 24,
+    "tn": 22376,
+    "precision": 0.99836735,
+    "recall": 0.99918301,
+    "fpr": 0.00214056,
+    "accuracy": 0.99861004,
+    "jaccard": 0.99755302
+  },
+  "past_only": {
+    "snapshots": 14,
+    "absent_from_training": 1624,
+    "tp": 27737,
+    "fp": 38,
+    "fn": 1639,
+    "tn": 22386,
+    "precision": 0.99863186,
+    "recall": 0.94420615,
+    "fpr": 0.00169461,
+    "accuracy": 0.96762548,
+    "jaccard": 0.94298633
+  },
+  "identity_split": {
+    "new_pairs": {
+      "training": 7408,
+      "training_positive": 49,
+      "tested": 8674,
+      "positive": 33,
+      "at_90": {
+        "tp": 23,
+        "fp": 3,
+        "fn": 10,
+        "tn": 8638,
+        "precision": 0.88461538,
+        "recall": 0.6969697,
+        "fpr": 0.00034718,
+        "accuracy": 0.99850127,
+        "jaccard": 0.63888889
+      },
+      "dated_exact": {
+        "tp": 29,
+        "fp": 4,
+        "fn": 4,
+        "tn": 8637,
+        "precision": 0.87878788,
+        "recall": 0.87878788,
+        "fpr": 0.00046291,
+        "accuracy": 0.9990777,
+        "jaccard": 0.78378378
+      },
+      "brier": 0.0009924217,
+      "base_brier": 0.0037978952
+    },
+    "new_ids_and_forms": {
+      "training": 7408,
+      "training_positive": 49,
+      "tested": 365,
+      "positive": 10,
+      "at_90": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 355,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "jaccard": 1.0
+      },
+      "dated_exact": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 355,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "jaccard": 1.0
+      },
+      "brier": 0.0028226076,
+      "base_brier": 0.0270785747
+    }
+  },
+  "award_masks": {
+    "reference": 5,
+    "live_only": 1,
+    "live_intersection": 1,
+    "all_folds": 26,
+    "min_lines": 3,
+    "max_lines": 6,
+    "stable_base": 2,
+    "ever_additional": 3,
+    "folds_with_change": 3,
+    "complete_folds": 18,
+    "stable_after_dropping_complete": 2
+  }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "rena-watch"
+version = "0.1.0"
+description = "Reproducible, time-aware review of Québec procurement disclosures"
+requires-python = ">=3.12"
+readme = "README.md"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+analysis = [
+ "duckdb==2.0.1", "pyarrow==27.0.0", "orjson==3.13.0", "lxml==6.2.1",
+ "networkx==3.7", "RapidFuzz==4.0.1", "numpy==2.5.5", "scipy==1.18.1",
+ "scikit-learn==1.10.0", "requests==2.34.2", "beautifulsoup4==4.15.0",
+ "pymupdf==2.3", "onnxruntime==1.32.0", "tokenizers==1.0.1", "rapidocr==3.10.1"
+]
+
+[project.scripts]
+rena-dashboard = "rena_watch.dashboard:main"
+rena-check = "rena_watch.verify:main"
+rena-demo = "rena_watch.example:main"
+
+[tool.ruff]
+line-length = 105
+target-version = "py312"

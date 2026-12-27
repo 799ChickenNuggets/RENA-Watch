@@ -1,0 +1,5 @@
+label,tests,k5,k10,k30
+assisted,26,15,21,24
+bm25,26,6,9,13
+dense,26,0,0,3
+rrf,26,3,6,11
